@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { guides } from '../../lib/guides';
+---
+<BaseLayout title="Age and Date Calculation Guides | YearsDays"
+  description="Find your 10,000-day milestone, check your age on an exam cutoff date, copy Excel formulas or see how a February 29 birthday works."
+  lang="en" currentPath="/blog/" isAppPage={false}>
+  <Breadcrumbs lang="en" items={[{ label: 'Guides' }]} />
+  <h1 class="text-3xl font-semibold tracking-tight my-6">Age and date calculation guides</h1>
+  <div class="grid sm:grid-cols-2 gap-5">
+    {guides.map(guide => (
+      <a class="block rounded-xl p-6 bg-[#0f1011] border border-[#23252a] hover:border-[#828fff]" href={`/blog/${guide.slug}/`}>
+        <h2 class="text-xl text-[#f7f8f8] font-semibold">{guide.title}</h2>
+        <p class="text-sm leading-relaxed text-[#d0d6e0] mt-3">{guide.description}</p>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

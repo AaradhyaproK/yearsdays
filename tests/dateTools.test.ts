@@ -226,3 +226,69 @@ describe('Best Chronological & Date-Based Fact Engine', () => {
   });
 });
 
+
+describe('Calendar boundaries and localized countdowns', () => {
+  const fri = { year: 2024, month: 1, day: 5 };
+  const mon = { year: 2024, month: 1, day: 8 };
+
+  it('counts an included end date in the weekday breakdown', () => {
+    expect(calculateDaysBetween(fri, mon)).toMatchObject({ days: 3, businessDays: 1, weekendDays: 2 });
+    expect(calculateDaysBetween(fri, mon, true)).toMatchObject({ days: 4, businessDays: 2, weekendDays: 2, hours: 96 });
+    expect(calculateDaysBetween(mon, fri, true)).toMatchObject({ days: 4, isNegative: true, businessDays: 2 });
+  });
+
+  it('counts same-day weekends only with both endpoints included', () => {
+    const sat = { ...fri, day: 6 };
+    expect(calculateDaysBetween(sat, sat)).toMatchObject({ days: 0, weekendDays: 0, businessDays: 0 });
+    expect(calculateDaysBetween(sat, sat, true)).toMatchObject({ days: 1, weekendDays: 1, businessDays: 0 });
+  });
+
+  it('matches day-by-day counting across a leap day for all week offsets', () => {
+    for (let start = 20; start <= 26; start++) {
+      for (let n = 0; n < 30; n++) {
+        const a = { year: 2024, month: 2, day: start };
+        const end = new Date(Date.UTC(2024, 1, start + n));
+        const b = { year: 2024, month: end.getUTCMonth() + 1, day: end.getUTCDate() };
+        for (const include of [true, false]) {
+          const count = n + Number(include);
+          const days = Array.from({ length: count }, (_, i) => new Date(Date.UTC(2024, 1, start + i)).getUTCDay());
+          const weekends = days.filter(d => d === 0 || d === 6).length;
+          expect(calculateDaysBetween(a, b, include)).toMatchObject({
+            days: count, weekendDays: weekends, businessDays: count - weekends, weeks: Math.floor(count / 7),
+          });
+        }
+      }
+    }
+  });
+
+  it('rejects impossible birthdays without rolling into another month', () => {
+    expect(() => getBirthdayCountdownDetails({ month: 4, day: 31 })).toThrow();
+    expect(() => getBirthdayCountdownDetails({ month: 2, day: 30 })).toThrow();
+  });
+
+  it('keeps February 29 valid and formats the actual local weekday', () => {
+    const answer = getBirthdayCountdownDetails({ month: 2, day: 29 }, new Date(2027, 1, 28, 13), 'es');
+    expect(answer.isToday).toBe(true);
+    expect(answer.upcomingDaysOfWeek[0]).toEqual({ year: 2027, dayName: 'domingo' });
+    expect(answer.upcomingDaysOfWeek[1]).toEqual({ year: 2028, dayName: 'martes' });
+  });
+});
+
+describe('Milestone dates', () => {
+  it('does not report zero days alive for a future birth date', () => {
+    expect(() => calculateDaysAlive({ year: 2027, month: 1, day: 1 }, { year: 2026, month: 12, day: 31 })).toThrow();
+  });
+
+  it('preserves the local half-birthday after midnight', () => {
+    const res = calculateHalfBirthday({ year: 2000, month: 8, day: 31 }, new Date(2028, 1, 29, 14));
+    expect(res.daysRemaining).toBe(0);
+    expect(res.halfDay).toBe(29);
+  });
+
+  it('clamps to February in the upcoming year and counts calendar dates', () => {
+    const res = calculateHalfBirthday({ year: 2000, month: 8, day: 31 }, new Date(2027, 11, 31, 17));
+    expect(res.daysRemaining).toBe(60);
+    expect(res.nextHalfBirthday).toEqual(new Date(2028, 1, 29));
+    expect(res.halfDay).toBe(29);
+  });
+});

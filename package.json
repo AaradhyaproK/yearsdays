@@ -27,6 +27,7 @@
     "@axe-core/playwright": "^4.10.1",
     "@playwright/test": "^1.50.1",
     "lunar-javascript": "^1.7.4",
+    "node-html-parser": "^6.1.13",
     "typescript": "^5.9.3",
     "vitest": "^4.1.0"
   }

@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'preact/hooks';
-import { calculateDaysBetween, type DaysBetweenResult } from '../../lib/dateTools';
+import { useState, useMemo } from 'preact/hooks';
+import { calculateDaysBetween } from '../../lib/dateTools';
 import { formatNumber, type SupportedLocale } from '../../i18n/utils';
-import InterestingFactsCard from '../InterestingFactsCard';
 
 export default function DaysBetweenCalculator({ lang }: { lang: SupportedLocale }) {
   const [startYear, setStartYear] = useState('2024');
@@ -12,42 +11,23 @@ export default function DaysBetweenCalculator({ lang }: { lang: SupportedLocale 
   const [endMonth, setEndMonth] = useState('12');
   const [endDay, setEndDay] = useState('31');
 
-  const [result, setResult] = useState<DaysBetweenResult | null>(() =>
-    calculateDaysBetween(
-      { year: 2024, month: 1, day: 1 },
-      { year: 2024, month: 12, day: 31 }
-    )
-  );
-  const [error, setError] = useState<string | null>(null);
-
-  const compute = () => {
-    setError(null);
+  const [includeEnd, setIncludeEnd] = useState(false);
+  const { result, invalid } = useMemo(() => {
+    const fields = [startYear, startMonth, startDay, endYear, endMonth, endDay];
+    if (fields.some(value => !value)) return { result: null, invalid: false };
+    if (fields.some(value => !/^\d+$/.test(value))) return { result: null, invalid: true };
     try {
-      const sY = parseInt(startYear, 10);
-      const sM = parseInt(startMonth, 10);
-      const sD = parseInt(startDay, 10);
-      const eY = parseInt(endYear, 10);
-      const eM = parseInt(endMonth, 10);
-      const eD = parseInt(endDay, 10);
-
-      if (isNaN(sY) || isNaN(sM) || isNaN(sD) || isNaN(eY) || isNaN(eM) || isNaN(eD)) {
-        return;
-      }
-
-      const res = calculateDaysBetween(
-        { year: sY, month: sM, day: sD },
-        { year: eY, month: eM, day: eD }
+      const [sy, sm, sd, ey, em, ed] = fields.map(Number);
+      const result = calculateDaysBetween(
+        { year: sy, month: sm, day: sd },
+        { year: ey, month: em, day: ed },
+        includeEnd
       );
-      setResult(res);
-    } catch (e: any) {
-      setError(e.message || 'Invalid dates entered');
-      setResult(null);
+      return { result, invalid: false };
+    } catch {
+      return { result: null, invalid: true };
     }
-  };
-
-  useEffect(() => {
-    compute();
-  }, [startYear, startMonth, startDay, endYear, endMonth, endDay]);
+  }, [startYear, startMonth, startDay, endYear, endMonth, endDay, includeEnd]);
 
   const isEs = lang === 'es';
   const isPt = lang === 'pt';
@@ -58,24 +38,32 @@ export default function DaysBetweenCalculator({ lang }: { lang: SupportedLocale 
     day: isEs ? 'Día (DD)' : isPt ? 'Dia (DD)' : 'Day (DD)',
     month: isEs ? 'Mes (MM)' : isPt ? 'Mês (MM)' : 'Month (MM)',
     year: isEs ? 'Año (AAAA)' : isPt ? 'Ano (AAAA)' : 'Year (YYYY)',
-    exactDuration: isEs ? 'Duración Exacta del Calendario' : isPt ? 'Duração Exata do Calendário' : 'Exact Calendar Duration',
+    exactDuration: isEs ? 'Días naturales' : isPt ? 'Dias corridos' : 'Calendar days',
+    dayWord: isEs ? 'día' : isPt ? 'dia' : 'day',
     daysWord: isEs ? 'días' : isPt ? 'dias' : 'days',
-    inclusivePrefix: isEs ? 'O bien' : isPt ? 'Ou' : 'Or',
-    inclusiveSuffix: isEs ? 'días al incluir el día final.' : isPt ? 'dias ao incluir a data final.' : 'days when including the end date.',
-    weeks: isEs ? 'Semanas Calendario' : isPt ? 'Semanas no Calendário' : 'Calendar Weeks',
+    include: isEs ? 'Incluir la fecha final' : isPt ? 'Incluir a data final' : 'Include end date',
+    both: isEs ? 'Contando ambas fechas' : isPt ? 'Contando as duas datas' : 'Counting both dates',
+    without: isEs ? 'Sin la fecha final' : isPt ? 'Sem a data final' : 'Excluding the end date',
+    reverse: isEs ? 'Las fechas se han ordenado de la más antigua a la más reciente.' : isPt ? 'As datas foram ordenadas da mais antiga para a mais recente.' : 'Dates are counted from the earlier date to the later date.',
+    invalid: isEs ? 'Introduce fechas válidas entre 1900 y 2100.' : isPt ? 'Insira datas válidas entre 1900 e 2100.' : 'Enter valid dates between 1900 and 2100.',
+    note: isEs ? 'Los días hábiles se cuentan de lunes a viernes, sin descontar festivos.' : isPt ? 'Os dias úteis vão de segunda a sexta, sem descontar feriados.' : 'Weekdays count Monday to Friday, including any public holidays.',
+    weeks: isEs ? 'Semanas completas' : isPt ? 'Semanas completas' : 'Full weeks',
     workingDays: isEs ? 'Días Hábiles (L-V)' : isPt ? 'Dias Úteis (Seg-Sex)' : 'Working Days (M-F)',
-    weekendDays: isEs ? 'Días de Fin de Semana' : isPt ? 'Finais de Semana' : 'Weekend Days',
-    hours: isEs ? 'Horas Transcurridas' : isPt ? 'Horas Decorridas' : 'Total Elapsed Hours',
+    weekendDays: isEs ? 'Días de Fin de Semana' : isPt ? 'Dias de fim de semana' : 'Weekend Days',
+    hours: isEs ? 'Horas (24 por día)' : isPt ? 'Horas (24 por dia)' : 'Hours (24 per day)',
   };
+
+  const dayWord = (n: number) => n === 1 ? labels.dayWord : labels.daysWord;
+  const otherDays = result ? result.daysInclusive - Number(includeEnd) : 0;
 
   return (
     <div class="space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#0f1011] p-6 rounded-[12px] border border-[#23252a]">
         {/* Start Date */}
-        <div>
-          <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+        <fieldset class="min-w-0">
+          <legend class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
             {labels.start}
-          </label>
+          </legend>
           <div class="grid grid-cols-3 gap-2">
             <div>
               <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
@@ -123,13 +111,13 @@ export default function DaysBetweenCalculator({ lang }: { lang: SupportedLocale 
               />
             </div>
           </div>
-        </div>
+        </fieldset>
 
         {/* End Date */}
-        <div>
-          <label class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
+        <fieldset class="min-w-0">
+          <legend class="block text-xs uppercase font-medium text-[#8a8f98] tracking-wider mb-2">
             {labels.end}
-          </label>
+          </legend>
           <div class="grid grid-cols-3 gap-2">
             <div>
               <span class="block text-[11px] font-mono text-[#8a8f98] uppercase mb-1">
@@ -177,26 +165,33 @@ export default function DaysBetweenCalculator({ lang }: { lang: SupportedLocale 
               />
             </div>
           </div>
-        </div>
+        </fieldset>
       </div>
 
-      {error && (
-        <div class="p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 font-mono">
-          {error}
+      <label class="flex gap-3 items-center text-sm cursor-pointer">
+        <input type="checkbox" class="size-5 accent-[#5e6ad2]" checked={includeEnd}
+          onChange={e => setIncludeEnd(e.currentTarget.checked)} />
+        {labels.include}
+      </label>
+
+      {invalid && (
+        <div role="alert" class="p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 font-mono">
+          {labels.invalid}
         </div>
       )}
 
       {result && (
-        <div class="space-y-6">
+        <div role="status" class="space-y-6">
           <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
             <div class="text-xs uppercase tracking-wider text-[#5e6ad2] font-semibold font-mono">
               {labels.exactDuration}
             </div>
-            <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
-              {formatNumber(result.days, lang)} <span class="text-base sm:text-lg font-normal text-[#8a8f98]">{labels.daysWord}</span>
+            <div data-testid="day-count" class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
+              {formatNumber(result.days, lang)} <span class="text-base sm:text-lg font-normal text-[#8a8f98]">{dayWord(result.days)}</span>
             </div>
             <div class="pt-3 text-xs text-[#8a8f98] border-t border-[#18191a] font-mono">
-              {labels.inclusivePrefix} {formatNumber(result.daysInclusive, lang)} {labels.inclusiveSuffix}
+              {includeEnd ? labels.without : labels.both} · {formatNumber(otherDays, lang)} {dayWord(otherDays)}
+              {result.isNegative && <p class="mt-2">{labels.reverse}</p>}
             </div>
           </div>
 
@@ -227,8 +222,7 @@ export default function DaysBetweenCalculator({ lang }: { lang: SupportedLocale 
             </div>
           </div>
 
-          {/* Interesting Facts Component */}
-          <InterestingFactsCard days={result.days} lang={lang} />
+          <p class="text-sm text-[#d0d6e0]">{labels.note}</p>
         </div>
       )}
     </div>

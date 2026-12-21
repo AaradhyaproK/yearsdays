@@ -1,4 +1,5 @@
 ---
+import { isGuide, isErrorPage } from '../lib/routePolicy.mjs';
 import { LOCALES, type SupportedLocale, getLocalizedPath } from '../i18n/utils';
 
 interface Props {
@@ -13,11 +14,12 @@ const launchLangs = (process.env.LAUNCH_LANGS || 'en,es,pt')
   .split(',')
   .map((l) => l.trim().toLowerCase()) as SupportedLocale[];
 
+const selectLabel = currentLang === 'es' ? 'Cambiar idioma' : currentLang === 'pt' ? 'Alterar idioma' : 'Change language';
 const currentInfo = LOCALES[currentLang] || { nativeName: currentLang.toUpperCase() };
 ---
 
 <div class="relative inline-block text-left shrink-0" id="language-switcher">
-  <label for="lang-select" class="sr-only">Select Language</label>
+  <label for="lang-select" class="sr-only">{selectLabel}</label>
   
   {/* Visual button display */}
   <div class="flex items-center gap-1 sm:gap-1.5 h-8 px-2 sm:px-2.5 rounded-[6px] border border-[#23252a] [html.light_&]:border-[#dbe0e8] bg-[#0f1011] [html.light_&]:bg-[#edf1f5] text-xs font-medium text-[#f7f8f8] [html.light_&]:text-[#0f1011] shadow-sm hover:border-[#34343a] [html.light_&]:hover:border-[#cdd3dd] transition-colors pointer-events-none">
@@ -40,17 +42,17 @@ const currentInfo = LOCALES[currentLang] || { nativeName: currentLang.toUpperCas
   {/* Full-coverage native select overlay */}
   <select
     id="lang-select"
-    aria-label="Change Language"
     class="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-base"
     onchange="if (this.value) window.location.href = this.value;"
   >
     {launchLangs.map((lang) => {
       const info = LOCALES[lang];
       if (!info) return null;
-      const targetUrl = getLocalizedPath(currentPath, lang);
+      const homeOnly = isErrorPage(Astro.url.pathname) || (isGuide(Astro.url.pathname) && lang !== currentLang);
+      const targetUrl = getLocalizedPath(homeOnly ? '/' : currentPath, lang);
       return (
         <option value={targetUrl} selected={lang === currentLang}>
-          {info.nativeName}
+          {info.nativeName}{homeOnly ? (lang === 'es' ? ' · Inicio' : lang === 'pt' ? ' · Início' : ' · Home') : ''}
         </option>
       );
     })}

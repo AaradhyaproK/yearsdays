@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { checkDiscovery } from './check-discovery.mjs';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 
@@ -188,14 +189,9 @@ if (fs.existsSync(directSitemapPath)) {
       console.error(`❌ Sitemap contains non-canonical/excluded URL: ${loc}`);
       errorsCount++;
     }
-    const hreflangs = [...block.matchAll(/hreflang="([^"]+)"/g)].map((m) => m[1]);
-    for (const required of ['en', 'es', 'pt-BR', 'x-default']) {
-      if (!hreflangs.includes(required)) {
-        console.error(`❌ Sitemap URL ${loc} is missing hreflang="${required}"`);
-        errorsCount++;
-      }
-    }
   }
+
+  errorsCount += checkDiscovery(DIST_DIR, htmlFiles, xml);
 }
 
 // 8. Verify robots.txt

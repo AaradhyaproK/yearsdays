@@ -39,7 +39,7 @@ const title = titles[lang] || `${t.nav.tools} - YearsDays`;
 const description = descriptions[lang] || descriptions.es;
 ---
 
-<BaseLayout title={title} description={description} lang={lang} currentPath={`/${lang}/tools/`}>
+<BaseLayout isAppPage={false} title={title} description={description} lang={lang} currentPath={`/${lang}/tools/`}>
   <div class="space-y-10">
     <Breadcrumbs lang={lang} items={[{ label: t.nav.tools }]} />
 

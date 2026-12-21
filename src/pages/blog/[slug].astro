@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { guides } from '../../lib/guides';
+
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const article = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: guide.title, description: guide.description, mainEntityOfPage: url,
+  inLanguage: 'en', author: { '@type': 'Organization', name: 'YearsDays', url: Astro.site?.origin },
+};
+---
+<BaseLayout title={guide.title} description={guide.description} lang="en" currentPath={Astro.url.pathname}
+  jsonLd={[article]} isAppPage={false}>
+  <Breadcrumbs lang="en" items={[{ label: 'Guides', href: '/blog/' }, { label: guide.title }]} />
+  <article class="max-w-3xl mx-auto mt-6 space-y-8 text-[#d0d6e0] leading-relaxed">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#f7f8f8]">{guide.title}</h1>
+    {guide.sections.map((section, i) => (
+      <section class="space-y-3">
+        <h2 class="text-xl font-semibold text-[#f7f8f8]">{section.title}</h2>
+        <p>{section.text}</p>
+        {section.formula && <pre class="overflow-auto rounded-lg p-4 bg-[#141516] text-sm"><code>{section.formula}</code></pre>}
+        {section.examples && (
+          <ul class="rounded-xl p-5 space-y-2 bg-[#0f1011] border border-[#23252a] tabular-nums">
+            {section.examples.map(example => <li>{example}</li>)}
+          </ul>
+        )}
+        {section.link && <p><a href={section.link[0]} class="underline underline-offset-4">{section.link[1]}</a></p>}
+        {i === 0 && <a href={guide.tool} class="inline-block rounded-lg bg-[#4554bd] text-white py-3 px-5 font-medium">{guide.action}</a>}
+      </section>
+    ))}
+    <a href="/blog/" class="block underline underline-offset-4">All age and date guides</a>
+  </article>
+</BaseLayout>

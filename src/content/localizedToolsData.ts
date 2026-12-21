@@ -17,123 +17,65 @@ export interface ToolLocalizedData {
 export const localizedToolsContent: Record<string, Record<string, ToolLocalizedData>> = {
   'days-between-dates': {
     es: {
-      title: 'Calculadora de Días Entre Dos Fechas - Duración',
-      description: 'Calcula con precisión días exactos, semanas hábiles y calendario entre dos fechas. Cálculo bisiesto sin registro y 100% privado.',
-      heading: 'Calculadora de Días Entre Dos Fechas',
-      subheading: 'Calcula el número exacto de días naturales, semanas, días hábiles de lunes a viernes y fines de semana entre dos fechas.',
+      title: 'Calculadora de días entre dos fechas y días hábiles',
+      description: 'Calcula cuántos días hay entre dos fechas, con o sin la fecha final. Consulta semanas completas, días de lunes a viernes y días de fin de semana.',
+      heading: 'Calculadora de días entre dos fechas',
+      subheading: 'Elige dos fechas para contar días naturales, semanas completas y días hábiles. Puedes incluir el último día en el resultado.',
       sections: [
         {
-          title: 'Cómo Calcular Días Entre Dos Fechas con Precisión',
+          title: '¿Cuántos días hay de viernes a lunes?',
           paragraphs: [
-            'El cálculo de intervalos entre dos fechas del calendario es un requisito habitual en la gestión de plazos administrativos, oposiciones oficiales, liquidaciones de intereses, contratos de alquiler y planificación laboral.',
-            'Un cálculo superficial suele generar desajustes debido a la duración variable de los meses gregorianos (28 a 31 días), la presencia de años bisiestos y los desfases provocados por el cambio de hora oficial. Nuestra calculadora procesa cada fecha en marcas horarias UTC fijas a medianoche, garantizando exactitud matemática absoluta.',
-          ],
-        },
-        {
-          title: 'Cómputo Inclusivo vs. Exclusivo de Días',
-          paragraphs: [
-            'En el ámbito jurídico y administrativo en España y Latinoamérica, es crucial distinguir entre el cómputo de duración y el cómputo de días naturales:',
+            'Del viernes 5 al lunes 8 de enero de 2024 pasan tres días. La cuenta empieza el viernes y termina justo antes del lunes. Incluye un día hábil y dos días de fin de semana.',
+            'Activa «Incluir la fecha final» y el lunes también cuenta. El resultado cambia a cuatro días naturales, dos hábiles y dos de fin de semana.',
           ],
           cards: [
-            {
-              title: 'Cómputo Exclusivo (Duración)',
-              desc: 'Cuenta el número de noches o intervalos de 24 horas transcurridos (por ejemplo, del 1 al 3 de mayo son 2 días de duración). Habitual en reservas hoteleras y vencimientos financieros.',
-            },
-            {
-              title: 'Cómputo Inclusivo (Días de Calendario)',
-              desc: 'Incluye tanto el día inicial como el día final en el total (del 1 al 3 de mayo son 3 días naturales). Es el estándar exigido en convocatorias de empleo público, permisos y plazos procesales.',
-            },
+            { title: 'Una reserva de hotel', desc: 'Si llegas el viernes y sales el lunes, pagas tres noches. Deja la casilla sin marcar.' },
+            { title: 'Un evento de cuatro días', desc: 'Si el lunes también hay actividades, marca la casilla para contar los cuatro días del evento.' },
           ],
         },
         {
-          title: 'Días Hábiles en Oposiciones y Contratos',
+          title: 'Días naturales y días hábiles',
           paragraphs: [
-            'Nuestra herramienta desglosa automáticamente los días laborales de lunes a viernes respecto a los sábados y domingos.',
-            'Aviso legal: En oposiciones de la función pública y plazos administrativos autonómicos o estatales, los días inhábiles también suelen incluir festivos locales o nacionales oficiales. Consulta siempre las bases de la convocatoria correspondiente.',
+            'Los días naturales incluyen todos los días del calendario. Para el cálculo de días hábiles usamos de lunes a viernes. Un festivo que cae en martes sigue contando. Si necesitas un calendario laboral local, descuenta los festivos que caen entre semana dentro del intervalo elegido.',
+            'Por ejemplo, una semana completa suma siete días naturales y cinco de lunes a viernes. Si el miércoles es festivo en tu localidad y no trabajas ese día, te quedan cuatro jornadas.',
           ],
         },
       ],
       faqs: [
-        {
-          q: '¿Cómo se calcula el número exacto de días entre dos fechas?',
-          a: 'Se transforman ambas fechas en marcas de tiempo UTC a medianoche para evitar desfases por cambio de hora. Luego se calcula la diferencia en milisegundos y se divide entre 86.400.000 (milisegundos en 24 horas).',
-        },
-        {
-          q: '¿El cálculo incluye el día inicial y el final?',
-          a: 'Nuestra calculadora muestra tanto los días transcurridos (exclusivo) como el cómputo inclusivo (+1 día), permitiéndote adaptarte a las exigencias de contratos o convocatorias oficiales.',
-        },
-        {
-          q: '¿Cómo se contabilizan los años bisiestos en el intervalo?',
-          a: 'Si el periodo entre ambas fechas abarca el 29 de febrero de un año bisiesto (como 2024 o 2028), ese día se suma de forma íntegra como un día natural adicional.',
-        },
-        {
-          q: '¿Por qué no es exacto dividir el total de días entre 30 para saber los meses?',
-          a: 'Porque los meses tienen entre 28 y 31 días. Una división estándar genera discrepancias acumuladas; nuestra herramienta respeta el calendario gregoriano real.',
-        },
-        {
-          q: '¿Se almacenan las fechas ingresadas en algún servidor?',
-          a: 'No. Todos los cómputos se ejecutan localmente en el navegador. Ninguna fecha sale de tu dispositivo ni se almacena en cookies o bases de datos.',
-        },
+        { q: '¿Qué ocurre si elijo la misma fecha dos veces?', a: 'Han pasado cero días. Al incluir la fecha final, el resultado es un día. Si es sábado o domingo, cuenta como un día de fin de semana.' },
+        { q: '¿Cómo se cuenta el 29 de febrero?', a: 'Del 28 de febrero al 1 de marzo de 2024 pasan dos días. En 2025 pasa uno. Si incluyes la fecha final, suma un día en ambos casos.' },
+        { q: '¿Puedo introducir primero la fecha más reciente?', a: 'Sí. La calculadora ordena las fechas y muestra la distancia positiva. La fecha final es siempre la más reciente.' },
       ],
     },
     pt: {
-      title: 'Calculadora de Dias Entre Duas Datas - Duração',
-      description: 'Calcule dias exatos, dias úteis e semanas entre duas datas no calendário. Totalmente privado, sem cookies e com ajuste de ano bissexto.',
-      heading: 'Calculadora de Dias Entre Duas Datas',
-      subheading: 'Calcule o número exato de dias corridos, semanas, dias úteis (segunda a sexta) e finais de semana entre duas datas.',
+      title: 'Calculadora de dias entre duas datas e dias úteis',
+      description: 'Conte os dias corridos e úteis entre duas datas. Veja as semanas completas e os dias de fim de semana, com ou sem a data final.',
+      heading: 'Calculadora de dias entre duas datas',
+      subheading: 'Escolha duas datas para contar dias corridos, semanas completas e dias úteis. Marque a opção para incluir o último dia.',
       sections: [
         {
-          title: 'Como Calcular Intervalos Entre Datas com Exatidão',
+          title: 'Quantos dias há de sexta a segunda?',
           paragraphs: [
-            'Calcular a distância entre duas datas do calendário é uma necessidade diária na contagem de prazos processuais (Código de Processo Civil), prazos de posse em concursos públicos, períodos de carência do INSS e contratos de locação.',
-            'Cálculos manuais frequentemente incorrem em erros de contagem devido à variação de dias nos meses (28 a 31 dias) e ao impacto dos anos bissextos. Nossa plataforma processa datas na marca UTC de meia-noite, eliminando imprecisões decorrentes de fuso horário ou horário de verão.',
-          ],
-        },
-        {
-          title: 'Contagem Corrida vs. Dias Úteis (CPC e Concursos)',
-          paragraphs: [
-            'No Brasil, a forma de contagem varia conforme a natureza da relação jurídica:',
+            'De sexta-feira, 5 de janeiro, até segunda-feira, 8 de janeiro de 2024, passam três dias. A conta inclui a sexta e os dois dias do fim de semana.',
+            'Ao marcar “Incluir a data final”, a segunda também entra na conta. O resultado passa a quatro dias corridos, dois úteis e dois de fim de semana.',
           ],
           cards: [
-            {
-              title: 'Dias Corridos (Prazo Material)',
-              desc: 'Comum em contratos civis, vencimento de aluguéis e licenças. Conta todos os dias sem interrupção de fins de semana.',
-            },
-            {
-              title: 'Dias Úteis (Prazos Processuais CPC)',
-              desc: 'O CPC/2015 estabelece que a contagem de prazos processuais ocorre exclusivamente em dias úteis. Nossa ferramenta separa de imediato sábados e domingos.',
-            },
+            { title: 'Diárias de hotel', desc: 'Se a entrada é na sexta e a saída é na segunda, são três noites. Deixe a opção desmarcada.' },
+            { title: 'Duração de um evento', desc: 'Se o evento começa na sexta e tem atividades até segunda, inclua a data final para contar os quatro dias.' },
           ],
         },
         {
-          title: 'Regras de Anos Bissextos e Prazos Decadenciais',
+          title: 'Qual é a diferença entre dias úteis e corridos?',
           paragraphs: [
-            'Sempre que o intervalo cruza o dia 29 de fevereiro em anos bissextos (como 2024 ou 2028), o dia é computado integralmente.',
-            'Aviso de responsabilidade: Para feriados nacionais, estaduais ou municipais e recesso forense, consulte sempre o calendário oficial do tribunal ou o edital do concurso público aplicável.',
+            'Dias corridos incluem todos os dias do calendário. A calculadora considera úteis os dias de segunda a sexta, inclusive os feriados. Para ajustar o resultado ao seu calendário, desconte apenas os feriados que caem de segunda a sexta no período.',
+            'Por exemplo, uma semana completa tem sete dias corridos e cinco de segunda a sexta. Se a quarta for feriado e você não trabalhar, sobram quatro dias de trabalho.',
           ],
         },
       ],
       faqs: [
-        {
-          q: 'Como calcular o número exato de dias entre duas datas?',
-          a: 'As datas são convertidas para o fuso UTC à meia-noite. A diferença de milissegundos é dividida por 86.400.000, resultando no número exato de dias sem erros de horário de verão.',
-        },
-        {
-          q: 'A calculadora inclui o primeiro e o último dia?',
-          a: 'Exibimos tanto a duração de tempo decorrido quanto a contagem inclusiva (+1 dia), atendendo tanto a cálculos de permanência quanto a prazos estatuários.',
-        },
-        {
-          q: 'Como são calculados os dias úteis?',
-          a: 'O sistema avalia cada dia do intervalo e separa automaticamente os sábados e domingos, indicando os dias úteis de trabalho de segunda a sexta-feira.',
-        },
-        {
-          q: 'Os anos bissextos são calculados automaticamente?',
-          a: 'Sim. Todo dia 29 de fevereiro presente no intervalo é considerado como um dia corrido completo pelo motor matemático.',
-        },
-        {
-          q: 'Meus dados e datas ficam gravados?',
-          a: 'Não. Todos os cálculos ocorrem de forma 100% cliente-side no seu navegador. Nenhuma data é transmitida a servidores ou gravada em cookies.',
-        },
+        { q: 'O que acontece se as datas forem iguais?', a: 'O intervalo é de zero dias. Ao incluir a data final, o resultado é um dia. Se a data cair no sábado ou domingo, conta como um dia de fim de semana.' },
+        { q: 'Como a calculadora conta o ano bissexto?', a: 'De 28 de fevereiro a 1º de março de 2024 passam dois dias. Em 2025 passa apenas um. Incluir a data final acrescenta um dia em cada caso.' },
+        { q: 'Posso preencher a data mais recente primeiro?', a: 'Sim. A calculadora ordena as duas datas e mostra a diferença positiva. A data final é sempre a mais recente.' },
       ],
     },
   },

@@ -14,13 +14,13 @@ const isEs = lang === 'es';
 const isPt = lang === 'pt';
 
 const uiText = {
-  heading: isEs ? 'Herramientas Cronológicas' : isPt ? 'Ferramentas Cronológicas' : 'Chronological Tools',
+  heading: isEs ? 'Calculadoras de edad y fechas' : isPt ? 'Calculadoras de idade e datas' : 'Age and date calculators',
   subtitle: isEs
-    ? 'Calculadoras cronológicas y motores de fecha desarrollados con algoritmos de alta precisión.'
+    ? 'Elige dos fechas para contar días o comprueba tu edad en una fecha concreta.'
     : isPt
-    ? 'Calculadoras cronológicas e ferramentas de datas com algoritmos de alta precisão.'
-    : 'Specialized chronological and milestone engines built with discrete calendar algorithms.',
-  launch: isEs ? 'Abrir Herramienta' : isPt ? 'Abrir Ferramenta' : 'Launch Tool',
+    ? 'Conte os dias entre duas datas ou confira sua idade em uma data específica.'
+    : 'Compare two dates, count down to a birthday or check your age on a specific date.',
+  launch: isEs ? 'Abrir Herramienta' : isPt ? 'Abrir Ferramenta' : 'Open calculator',
 };
 
 const toolsData: Record<string, { title: Record<string, string>; desc: Record<string, string>; iconSvg: string; hrefSlug: string }> = {
@@ -83,8 +83,8 @@ const toolsData: Record<string, { title: Record<string, string>; desc: Record<st
   'days-between-dates': {
     title: {
       en: 'Days Between Dates',
-      es: 'Días Entre Dos Fechas',
-      pt: 'Dias Entre Duas Datas',
+      es: 'Calculadora de días entre dos fechas',
+      pt: 'Calculadora de dias entre duas datas',
     },
     desc: {
       en: 'Compute exact calendar duration, weeks, and business days between any two dates.',
@@ -152,7 +152,7 @@ const toolsData: Record<string, { title: Record<string, string>; desc: Record<st
   },
 };
 
-const toolList = Object.entries(toolsData).map(([id, data]) => ({
+const toolList = Object.entries(toolsData).filter(([id]) => id !== currentTool).map(([id, data]) => ({
   id,
   title: data.title[lang] || data.title.en,
   desc: data.desc[lang] || data.desc.en,

@@ -4,8 +4,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BirthdayCountdownCalculator from '../../components/tools/BirthdayCountdownCalculator';
 import ToolsHub from '../../components/ToolsHub.astro';
 
-const title = 'Birthday Countdown - Live Ticking Clock';
-const description = 'Live ticking countdown to your next birthday in days, hours, minutes, and seconds. See upcoming milestone ages and next 5 birthday weekdays.';
+const title = 'Birthday Countdown | How Many Days Until My Birthday?';
+const description = 'Enter the day and month of your birthday to see a live countdown in days, hours, minutes and seconds, plus the weekday for your next five birthdays.';
 
 const faqItems = [
   {
@@ -56,11 +56,13 @@ const faqJsonLd = {
         Birthday Countdown Timer
       </h1>
       <p class="text-sm sm:text-base text-[#8a8f98] leading-relaxed">
-        Live ticking countdown to your next birthday celebration with upcoming milestone ages and future weekday schedules.
+        Enter your birth day and month to see the time left and the weekdays of your next five birthdays.
       </p>
     </div>
 
     <BirthdayCountdownCalculator client:load lang="en" />
+
+    <p class="text-sm"><a class="underline underline-offset-4" href="/blog/leap-year-birthday-february-29-rules/">See how the countdown works for a February 29 birthday</a></p>
 
     <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-8 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
       <div class="space-y-3">

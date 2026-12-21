@@ -12,17 +12,19 @@ export default function HalfBirthdayCalculator({ lang }: { lang: SupportedLocale
     calculateHalfBirthday({ year: 2000, month: 1, day: 15 })
   );
 
-  const compute = () => {
-    const y = parseInt(year, 10);
-    const m = parseInt(month, 10);
-    const d = parseInt(day, 10);
-    if (!isNaN(y) && !isNaN(m) && !isNaN(d) && d >= 1 && d <= 31 && m >= 1 && m <= 12) {
-      setResult(calculateHalfBirthday({ year: y, month: m, day: d }));
-    }
-  };
-
+  const [invalid, setInvalid] = useState(false);
   useEffect(() => {
-    compute();
+    setInvalid(false);
+    if (!year || !month || !day) {
+      setResult(null);
+      return;
+    }
+    try {
+      setResult(calculateHalfBirthday({ year: Number(year), month: Number(month), day: Number(day) }));
+    } catch {
+      setInvalid(true);
+      setResult(null);
+    }
   }, [year, month, day]);
 
   const isEs = lang === 'es';
@@ -99,6 +101,7 @@ export default function HalfBirthdayCalculator({ lang }: { lang: SupportedLocale
         </div>
       </div>
 
+      {invalid && <p role="alert">{isEs ? 'Comprueba la fecha.' : isPt ? 'Confira a data.' : 'Check the date.'}</p>}
       {result && (
         <div class="space-y-6">
           <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-8 text-[#f7f8f8] space-y-4">
@@ -111,12 +114,12 @@ export default function HalfBirthdayCalculator({ lang }: { lang: SupportedLocale
                 : `${monthNames[result.halfMonth - 1]} ${result.halfDay}`}
             </div>
             <div class="pt-3 text-xs text-[#8a8f98] border-t border-[#18191a]">
-              {labels.nextPrefix} {result.nextHalfBirthday.toISOString().slice(0, 10)} ({formatNumber(result.daysRemaining, lang)} {labels.daysAwaySuffix})
+              {labels.nextPrefix} {result.nextHalfBirthday.toLocaleDateString(isEs ? 'es' : isPt ? 'pt-BR' : 'en', { dateStyle: 'long' })} ({formatNumber(result.daysRemaining, lang)} {labels.daysAwaySuffix})
             </div>
           </div>
 
           {/* Interesting Facts Component */}
-          <InterestingFactsCard days={result.daysRemaining || 182} lang={lang} />
+          <InterestingFactsCard days={result.daysRemaining} lang={lang} />
         </div>
       )}
     </div>

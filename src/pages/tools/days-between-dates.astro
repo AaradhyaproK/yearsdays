@@ -4,8 +4,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import DaysBetweenCalculator from '../../components/tools/DaysBetweenCalculator';
 import ToolsHub from '../../components/ToolsHub.astro';
 
-const title = 'Days Between Dates Calculator - Duration';
-const description = 'Calculate exact calendar days, business days, and elapsed weeks between two dates. Free, private, and precise leap-year calculations.';
+const title = 'Days Between Dates Calculator | Weekdays and Weekends';
+const description = 'Count days between two dates, with or without the end date. See full weeks, Monday–Friday weekdays and weekend days. Public holidays are included.';
 
 const faqItems = [
   {
@@ -14,11 +14,11 @@ const faqItems = [
   },
   {
     q: 'Does this date difference calculator include or exclude the end date?',
-    a: 'By default, standard calendar duration counts elapsed intervals (excluding the start day or counting from midnight to midnight). Our tool displays both the elapsed days and the inclusive count (adding 1 day), which is frequently required in legal contracts, leave applications, and civil deadlines.',
+    a: 'The default count includes the earlier date and excludes the later one. Select Include end date to count both dates. Entering the same date twice gives zero elapsed days or one inclusive day.',
   },
   {
     q: 'How are business days and working days calculated?',
-    a: 'Our calculator iterates through every calendar day between the start and end dates, identifying and filtering out Saturdays and Sundays. The remaining count represents standard Monday-through-Friday business working days.',
+    a: 'Each full week has five weekdays and two weekend days. The remaining dates are counted individually. A public holiday on a weekday is still counted as a weekday.',
   },
   {
     q: 'How does leap year affect the day count between two dates?',
@@ -56,7 +56,7 @@ const faqJsonLd = {
         Days Between Dates Calculator
       </h1>
       <p class="text-sm sm:text-base text-[#8a8f98] leading-relaxed">
-        Calculate the exact number of days, weeks, business days, and weekend days between any two calendar dates. 100% private and client-side.
+        Enter two dates to count the calendar days, full weeks, weekdays and weekend days between them.
       </p>
     </div>
 
@@ -65,16 +65,10 @@ const faqJsonLd = {
     <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-8 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">
-          How to Calculate Days Between Two Dates Accurately
+          How many days are there from Friday to Monday?
         </h2>
-        <p class="text-[#8a8f98]">
-          Determining the elapsed time between two calendar dates is one of the most frequent date calculations in project scheduling, legal compliance, financial interest calculations, and travel planning. However, casual estimation often causes costly errors due to calendar irregularities:
-        </p>
-        <ul class="list-disc pl-5 space-y-1 text-xs text-[#8a8f98]">
-          <li><strong>Variable Month Lengths:</strong> Months fluctuate from 28 to 31 days.</li>
-          <li><strong>Leap Years:</strong> February contains 29 days in leap years, adding an extra day every 4 years (with century exceptions).</li>
-          <li><strong>Daylight Saving Time (DST) Transitions:</strong> Spring forward and fall back shifts produce 23-hour and 25-hour days that break naive timestamp math.</li>
-        </ul>
+        <p>From Friday 5 January to Monday 8 January 2024, three days pass. Friday counts as one weekday, and Saturday and Sunday make two weekend days. Select <strong>Include end date</strong> to count Monday too. The total becomes four days, including two weekdays.</p>
+        <p>For a hotel stay, count three nights. For a four-day event that runs through Monday, count both dates. To find the end date from a known duration, <a class="underline underline-offset-4" href="/tools/add-subtract-days/">add days to the start date</a>.</p>
       </div>
 
       <div class="space-y-3 pt-6 border-t border-[#18191a]">

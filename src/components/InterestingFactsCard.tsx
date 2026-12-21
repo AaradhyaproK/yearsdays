@@ -8,7 +8,8 @@ interface Props {
 }
 
 export default function InterestingFactsCard({ days, lang }: Props) {
-  const fact = useMemo(() => getBestChronologicalFact({ days, lang }), [days, lang]);
+  const fact = useMemo(() => days >= 2 ? getBestChronologicalFact({ days, lang }) : null, [days, lang]);
+  if (!fact) return null;
 
   return (
     <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-7 space-y-4 shadow-sm mt-6 sm:mt-8 mb-6 sm:mb-8">

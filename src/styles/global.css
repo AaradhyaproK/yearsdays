@@ -299,3 +299,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Paragraph links need a visible cue on touch screens as well as desktop. */
+main p a[href] {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+main p a[href].text-\[\#5e6ad2\] {
+  color: #a6b1ff;
+}
+html.light main p a[href].text-\[\#5e6ad2\] {
+  color: #3546a1;
+}

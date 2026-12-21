@@ -1,4 +1,5 @@
 ---
+import { isGuide, isUtility } from '../lib/routePolicy.mjs';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -29,6 +30,8 @@ const {
 } = Astro.props;
 
 const siteUrl = Astro.site?.origin || process.env.SITE_URL || 'https://yearsdays.com';
+const englishOnly = isGuide(Astro.url.pathname);
+const utility = isUtility(Astro.url.pathname);
 const canonicalPath = alternateUrls?.[lang] || getLocalizedPath(currentPath, lang);
 const canonicalUrl = new URL(canonicalPath, siteUrl).href;
 
@@ -65,7 +68,7 @@ const organizationJsonLd = {
 };
 
 // Base WebApplication JSON-LD (only emitted on actual calculator/tool pages)
-const webAppJsonLd = isAppPage
+const webAppJsonLd = isAppPage && !noindex && !utility && !englishOnly
   ? {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
@@ -91,14 +94,14 @@ const webAppJsonLd = isAppPage
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : utility ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 
-    {!noindex && (
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+
+    {!noindex && !englishOnly && !utility && (
       <>
-        {/* Self-Referencing Canonical Link (Strict Trailing Slash) */}
-        <link rel="canonical" href={canonicalUrl} />
-
         {/* Reciprocal Hreflang Alternates */}
         {launchLangs.map((l) => {
           const pathForLang = alternateUrls?.[l] || getLocalizedPath(currentPath, l);
@@ -114,9 +117,9 @@ const webAppJsonLd = isAppPage
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonicalUrl} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={englishOnly && currentPath !== '/blog/' ? 'article' : 'website'} />
     <meta property="og:locale" content={bcp47.replace('-', '_')} />
-    {launchLangs
+    {!englishOnly && !noindex && launchLangs
       .filter((l) => l !== lang)
       .map((l) => (
         <meta property="og:locale:alternate" content={(LOCALES[l]?.bcp47 || l).replace('-', '_')} />
@@ -178,7 +181,7 @@ const webAppJsonLd = isAppPage
     ))}
   </head>
   <body class="flex flex-col min-h-screen">
-    <LanguageBanner currentLang={lang} currentPath={currentPath} />
+    {!englishOnly && !noindex && <LanguageBanner currentLang={lang} currentPath={currentPath} />}
     <Header lang={lang} currentPath={currentPath} />
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -186,6 +189,6 @@ const webAppJsonLd = isAppPage
     </main>
 
     <CookieConsent lang={lang} />
-    <Footer lang={lang} />
+    <Footer lang={lang} currentPath={currentPath} />
   </body>
 </html>

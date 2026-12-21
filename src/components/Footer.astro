@@ -1,14 +1,21 @@
 ---
-import { getTranslations, getLocalizedPath, type SupportedLocale } from '../i18n/utils';
+import { isGuide, isErrorPage } from '../lib/routePolicy.mjs';
+import { LOCALES, getTranslations, getLocalizedPath, type SupportedLocale } from '../i18n/utils';
 
 interface Props {
   lang: SupportedLocale;
+  currentPath: string;
 }
 
-const { lang } = Astro.props;
+const { lang, currentPath } = Astro.props;
+const homeOnly = isGuide(Astro.url.pathname) || isErrorPage(Astro.url.pathname);
+const languages = (process.env.LAUNCH_LANGS || 'en,es,pt').split(',')
+  .map(code => code.trim().toLowerCase() as SupportedLocale)
+  .filter(code => code !== lang && LOCALES[code]);
 const t = getTranslations(lang);
 
 const links = [
+  ...(lang === 'en' ? [{ href: '/blog/', label: 'Age and date guides' }] : []),
   { href: getLocalizedPath('about', lang), label: t.nav.about },
   { href: getLocalizedPath('contact', lang), label: t.nav.contact },
   { href: getLocalizedPath('privacy', lang), label: t.nav.privacy },
@@ -52,6 +59,17 @@ const copy = footerCopy[lang] || footerCopy.en;
 
 <footer class="mt-20 border-t border-[#23252a] bg-[#010102] py-12 sm:py-16 text-xs text-[#8a8f98]">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+    {languages.length > 0 && (
+      <nav aria-label={lang === 'en' ? 'Languages' : 'Idiomas'} class="flex justify-center flex-wrap gap-x-6 gap-y-3 text-sm">
+        {languages.map(code => (
+          <a class="underline underline-offset-4 text-[#d0d6e0]"
+             href={getLocalizedPath(homeOnly ? '/' : currentPath, code)} lang={LOCALES[code].bcp47}>
+            {LOCALES[code].nativeName}{homeOnly ? (code === 'es' ? ' · Inicio' : code === 'pt' ? ' · Início' : ' · Home') : ''}
+          </a>
+        ))}
+      </nav>
+    )}
+
     {/* Trust & Policy Navigation */}
     <nav aria-label="Trust & Policy" class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
       {links.map((link) => (

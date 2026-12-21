@@ -7,8 +7,8 @@ import ToolsHub from '../components/ToolsHub.astro';
 const entry = await getEntry('editorial', 'en');
 const { Content } = entry ? await entry.render() : { Content: null };
 
-const title = entry?.data.title || 'Age Calculator: How Old Am I? - YearsDays';
-const description = entry?.data.description || 'Free, private online age calculator. Calculate exact age in years, months, days, hours, and minutes with 100% client-side privacy.';
+const title = entry?.data.title || 'Age Calculator | How Old Am I in Years, Months and Days?';
+const description = entry?.data.description || 'Enter your date of birth to see your age in years, months and days, total days alive and next birthday. Your dates stay in your browser.';
 
 const faqItems = entry?.data.faq || [];
 const faqJsonLd = {
@@ -38,18 +38,20 @@ const faqJsonLd = {
         Age Calculator: How Old Am I Today?
       </h1>
       <p class="text-sm sm:text-base text-[#8a8f98] leading-relaxed">
-        Calculate your precise chronological age in years, months, days, hours, and minutes. 100% private and client-side.
-      </p>
-    </div>
-
-    {/* Featured Snippet Direct Answer Definition Block */}
-    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-5 sm:p-6 text-xs sm:text-sm text-[#d0d6e0] leading-relaxed shadow-sm">
-      <p>
-        An <strong class="text-[#f7f8f8]">age calculator</strong> answers the question <em>"How old am I today?"</em> by determining the exact elapsed chronological time between your date of birth and the current date (or a chosen target date). It breaks down your lifespan into discrete calendar years, complete calendar months, and remaining days, while accounting for leap years, variable month lengths, and daylight saving time adjustments.
+        Enter your date of birth to see your age in years, months and days. Your dates stay in your browser.
       </p>
     </div>
 
     <Calculator client:load lang="en" />
+
+    <section class="space-y-3 text-sm leading-relaxed text-[#d0d6e0]">
+      <h2 class="text-xl font-semibold text-[#f7f8f8]">Which date should you use?</h2>
+      <p>For an application, check your <a class="underline underline-offset-4" href="/age-on-a-date/">age on the cutoff date</a>.
+        Someone born on 15 July 2004 is 21 on 14 July 2026 and turns 22 the next day.</p>
+      <p>For a milestone, <a class="underline underline-offset-4" href="/days-alive/">count your days alive</a> or
+        <a class="underline underline-offset-4" href="/blog/10000-days-old-milestone/">find the date you turn 10,000 days old</a>.</p>
+      <p>Working with a list of birthdays? <a class="underline underline-offset-4" href="/blog/how-to-calculate-age-in-excel/">Calculate ages in Excel or Google Sheets</a>.</p>
+    </section>
 
     {entry && (
       <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-6 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
@@ -82,6 +84,6 @@ const faqJsonLd = {
       </article>
     )}
 
-    <ToolsHub lang="en" />
+    <ToolsHub currentTool="calculator" lang="en" />
   </div>
 </BaseLayout>

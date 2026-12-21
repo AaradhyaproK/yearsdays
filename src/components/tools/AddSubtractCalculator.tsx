@@ -21,24 +21,25 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
   const compute = () => {
     setError(null);
     try {
-      const y = parseInt(year, 10);
-      const m = parseInt(month, 10);
-      const d = parseInt(day, 10);
-      const amt = parseInt(amount, 10);
-
-      if (isNaN(y) || isNaN(m) || isNaN(d) || isNaN(amt)) {
+      const [y, m, d, amt] = [year, month, day, amount].map(Number);
+      if (!year || !month || !day || !amount) {
+        setResult(null);
         return;
       }
 
+      if (!Number.isSafeInteger(amt) || amt < 1) throw new RangeError('Invalid amount');
       const res = addSubtractDate(
         { year: y, month: m, day: d },
         amt,
         unit,
         operation
       );
+      if (!(res.year >= 1900 && res.year <= 2100)) throw new RangeError('Unsupported date');
       setResult(res);
-    } catch (e: any) {
-      setError(e.message || 'Calculation error');
+    } catch {
+      setError(lang === 'es' ? 'Usa un número entero positivo y fechas de 1900 a 2100.'
+        : lang === 'pt' ? 'Use um número inteiro positivo e datas de 1900 a 2100.'
+        : 'Use a positive whole number and dates between 1900 and 2100.');
       setResult(null);
     }
   };
@@ -48,13 +49,13 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
   }, [day, month, year, operation, amount, unit]);
 
   const elapsedDays = useMemo(() => {
-    if (!result) return 30;
+    if (!result) return 0;
     try {
       const startParts = { year: parseInt(year, 10), month: parseInt(month, 10), day: parseInt(day, 10) };
       const diff = calculateDaysBetween(startParts, result);
-      return diff.days || 1;
+      return diff.days;
     } catch {
-      return 30;
+      return 0;
     }
   }, [result, year, month, day]);
 

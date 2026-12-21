@@ -16,18 +16,18 @@ export default function DaysAliveCalculator({ lang }: { lang: SupportedLocale })
   const compute = () => {
     setError(null);
     try {
-      const y = parseInt(year, 10);
-      const m = parseInt(month, 10);
-      const d = parseInt(day, 10);
-
-      if (isNaN(y) || isNaN(m) || isNaN(d)) {
+      const [y, m, d] = [year, month, day].map(Number);
+      if (!year || !month || !day) {
+        setResult(null);
         return;
       }
 
       const res = calculateDaysAlive({ year: y, month: m, day: d });
       setResult(res);
-    } catch (e: any) {
-      setError(e.message || 'Invalid date entered');
+    } catch {
+      setError(lang === 'es' ? 'Introduce una fecha de nacimiento válida que no sea futura.'
+        : lang === 'pt' ? 'Informe uma data de nascimento válida até hoje.'
+        : 'Enter a valid birth date on or before today.');
       setResult(null);
     }
   };
@@ -108,7 +108,7 @@ export default function DaysAliveCalculator({ lang }: { lang: SupportedLocale })
       </div>
 
       {error && (
-        <div class="p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 font-mono">
+        <div role="alert" class="p-3 bg-[#191a1b] border border-red-900/60 rounded-[8px] text-xs text-red-400 font-mono">
           {error}
         </div>
       )}
@@ -120,7 +120,7 @@ export default function DaysAliveCalculator({ lang }: { lang: SupportedLocale })
               {labels.totalDays}
             </div>
             <div class="text-3xl sm:text-5xl font-mono font-semibold tracking-tight">
-              {formatNumber(result.daysAlive, lang)} <span class="text-base sm:text-lg font-normal text-[#8a8f98]">{labels.daysAliveSuffix}</span>
+              {formatNumber(result.daysAlive, lang)} <span class="text-base sm:text-lg font-normal text-[#8a8f98]">{result.daysAlive === 1 ? (isEs ? 'día vivido' : isPt ? 'dia vivido' : 'day alive') : labels.daysAliveSuffix}</span>
             </div>
             <div class="grid grid-cols-2 gap-3 pt-3 border-t border-[#18191a] text-xs font-mono text-[#8a8f98]">
               <div>{labels.hours} {formatNumber(result.hoursAlive, lang)}</div>
@@ -139,7 +139,7 @@ export default function DaysAliveCalculator({ lang }: { lang: SupportedLocale })
                     {formatNumber(result.nextDayMilestone.targetDays, lang)} {labels.daysAliveSuffix}
                   </span>
                   <div class="text-[#8a8f98] mt-0.5">
-                    {formatNumber(result.nextDayMilestone.daysRemaining, lang)} {labels.daysRemainingWord}
+                    {formatNumber(result.nextDayMilestone.daysRemaining, lang)} {result.nextDayMilestone.daysRemaining === 1 ? (isEs ? 'día restante' : isPt ? 'dia restante' : 'day remaining') : labels.daysRemainingWord}
                   </div>
                 </div>
                 <span class="font-mono text-[#5e6ad2]">

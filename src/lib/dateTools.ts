@@ -25,7 +25,9 @@ export interface DaysBetweenResult {
  * Calculates exact calendar duration and total days between any two dates.
  * DST-safe via UTC day numbers.
  */
-export function calculateDaysBetween(start: DateParts, end: DateParts): DaysBetweenResult {
+export function calculateDaysBetween(
+  start: DateParts, end: DateParts, includeEnd = false
+): DaysBetweenResult {
   validateDate(start.year, start.month, start.day);
   validateDate(end.year, end.month, end.day);
 
@@ -34,25 +36,20 @@ export function calculateDaysBetween(start: DateParts, end: DateParts): DaysBetw
 
   const isNegative = startUtc > endUtc;
   const diffMs = Math.abs(endUtc - startUtc);
-  const days = Math.round(diffMs / 86_400_000);
-  const daysInclusive = days + 1;
+  const elapsed = Math.round(diffMs / 86_400_000);
+  const daysInclusive = elapsed + 1;
+  const days = includeEnd ? daysInclusive : elapsed;
   const weeks = Math.floor(days / 7);
   const remainingDays = days % 7;
 
-  let businessDays = 0;
-  let weekendDays = 0;
-  const minUtc = Math.min(startUtc, endUtc);
-  const maxUtc = Math.max(startUtc, endUtc);
-
-  // Fast day-by-day iteration over the interval to count weekdays vs weekends
-  for (let t = minUtc; t < maxUtc; t += 86_400_000) {
-    const dayOfWeek = new Date(t).getUTCDay();
-    if (dayOfWeek === 0 || dayOfWeek === 6) {
-      weekendDays++;
-    } else {
-      businessDays++;
-    }
+  // Count whole weeks in one step, then inspect no more than six dates.
+  const firstWeekday = new Date(Math.min(startUtc, endUtc)).getUTCDay();
+  let weekendDays = weeks * 2;
+  for (let i = 0; i < remainingDays; i++) {
+    const weekday = (firstWeekday + i) % 7;
+    if (weekday === 0 || weekday === 6) weekendDays++;
   }
+  const businessDays = days - weekendDays;
 
   const hours = days * 24;
   const minutes = hours * 60;
@@ -105,7 +102,8 @@ export function calculateDaysAlive(birth: DateParts, target?: DateParts): DaysAl
   const birthUtc = Date.UTC(birth.year, birth.month - 1, birth.day);
   const nowUtc = Date.UTC(now.year, now.month - 1, now.day);
 
-  const daysAlive = Math.max(0, Math.round((nowUtc - birthUtc) / 86_400_000));
+  if (birthUtc > nowUtc) throw new RangeError('Birth date cannot be in the future.');
+  const daysAlive = Math.round((nowUtc - birthUtc) / 86_400_000);
   const hoursAlive = daysAlive * 24;
   const minutesAlive = hoursAlive * 60;
 
@@ -207,8 +205,11 @@ export interface BirthdayCountdownDetails {
  */
 export function getBirthdayCountdownDetails(
   birth: { month: number; day: number },
-  fromDate: Date = new Date()
+  fromDate: Date = new Date(),
+  locale = 'en'
 ): BirthdayCountdownDetails {
+  // 2000 allows a real February 29 while rejecting overflow such as April 31.
+  validateDate(2000, birth.month, birth.day);
   const currentYear = fromDate.getFullYear();
 
   function getBdayDate(year: number): Date {
@@ -224,15 +225,9 @@ export function getBirthdayCountdownDetails(
     fromDate.getMonth() === thisYearBday.getMonth() &&
     fromDate.getDate() === thisYearBday.getDate();
 
-  let nextBday: Date;
-  const endOfTodayBday = new Date(thisYearBday.getTime() + 86_400_000 - 1);
-  const startYearForList = fromDate > endOfTodayBday ? currentYear + 1 : currentYear;
-
-  if (fromDate > endOfTodayBday) {
-    nextBday = getBdayDate(currentYear + 1);
-  } else {
-    nextBday = thisYearBday;
-  }
+  // A birthday lasts until local midnight, including on 23- or 25-hour days.
+  const startYearForList = !isToday && fromDate > thisYearBday ? currentYear + 1 : currentYear;
+  const nextBday = getBdayDate(startYearForList);
 
   const diffMs = Math.max(0, nextBday.getTime() - fromDate.getTime());
   const daysRemaining = Math.floor(diffMs / 86_400_000);
@@ -240,17 +235,14 @@ export function getBirthdayCountdownDetails(
   const minutesRemaining = Math.floor((diffMs % 3_600_000) / 60_000);
   const secondsRemaining = Math.floor((diffMs % 60_000) / 1000);
 
-  const weekdayNames = [
-    'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
-  ];
-
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'long' });
   const upcomingDaysOfWeek: { year: number; dayName: string }[] = [];
   for (let i = 0; i < 5; i++) {
     const yr = startYearForList + i;
     const d = getBdayDate(yr);
     upcomingDaysOfWeek.push({
       year: yr,
-      dayName: weekdayNames[d.getDay()],
+      dayName: weekday.format(d),
     });
   }
 
@@ -283,19 +275,16 @@ export function calculateHalfBirthday(birth: DateParts, fromDate: Date = new Dat
     halfMonth -= 12;
   }
 
-  const currentYear = fromDate.getFullYear();
-  const maxDaysThisYear = daysInMonth(currentYear, halfMonth);
-  const halfDay = Math.min(birth.day, maxDaysThisYear);
-
-  let nextDate = new Date(currentYear, halfMonth - 1, halfDay, 0, 0, 0, 0);
-  if (fromDate > nextDate) {
-    const maxDaysNextYear = daysInMonth(currentYear + 1, halfMonth);
-    const halfDayNext = Math.min(birth.day, maxDaysNextYear);
-    nextDate = new Date(currentYear + 1, halfMonth - 1, halfDayNext, 0, 0, 0, 0);
+  // Compare calendar dates so today's milestone lasts all day across time zones.
+  const today = Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
+  let year = Math.max(fromDate.getFullYear(), birth.year + Number(birth.month > 6));
+  let halfDay = Math.min(birth.day, daysInMonth(year, halfMonth));
+  if (Date.UTC(year, halfMonth - 1, halfDay) < today) {
+    year++;
+    halfDay = Math.min(birth.day, daysInMonth(year, halfMonth));
   }
-
-  const diffMs = Math.max(0, nextDate.getTime() - fromDate.getTime());
-  const daysRemaining = Math.floor(diffMs / 86_400_000);
+  const nextDate = new Date(year, halfMonth - 1, halfDay);
+  const daysRemaining = (Date.UTC(year, halfMonth - 1, halfDay) - today) / 86_400_000;
 
   return {
     halfMonth,

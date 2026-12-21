@@ -56,28 +56,20 @@ const faqJsonLd = {
       </p>
     </div>
 
-    {/* Featured Snippet Direct Answer Definition Block */}
-    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-5 sm:p-6 text-xs sm:text-sm text-[#d0d6e0] leading-relaxed shadow-sm">
-      <p>
-        {lang === 'es' && (
-          <>
-            Una <strong class="text-[#f7f8f8]">calculadora de edad</strong> responde con exactitud a la pregunta <em>"¿cuántos años tengo hoy?"</em> determinando el tiempo cronológico transcurrido entre tu fecha de nacimiento y la fecha actual o una fecha límite específica. Expresa la duración en años cumplidos, meses y días exactos, considerando las irregularidades del calendario gregoriano como años bisiestos y meses de diferente duración.
-          </>
-        )}
-        {lang === 'pt' && (
-          <>
-            Uma <strong class="text-[#f7f8f8]">calculadora de idade</strong> responde com precisão à pergunta <em>"quantos anos eu tenho hoje?"</em> computando o intervalo cronológico exato entre a data de nascimento e a data atual ou uma data de referência. O resultado é decomposto em anos completos, meses e dias restantes, compensando automaticamente anos bissextos e durações variáveis dos meses no calendário gregoriano.
-          </>
-        )}
-        {lang !== 'es' && lang !== 'pt' && (
-          <>
-            An <strong class="text-[#f7f8f8]">age calculator</strong> determines the exact elapsed chronological time between your date of birth and the current date (or a chosen target date) in discrete calendar years, months, and days.
-          </>
-        )}
-      </p>
-    </div>
-
     <Calculator client:load lang={lang} />
+
+    {lang === 'es' && (
+      <p class="text-sm leading-relaxed">Para contar los días de un viaje, usa la
+        <a class="underline underline-offset-4" href="/es/tools/days-between-dates/">calculadora de días entre dos fechas</a>.
+        Si necesitas tu edad para un formulario, consulta tu
+        <a class="underline underline-offset-4" href="/es/edad-en-una-fecha/">edad en la fecha de corte</a>.</p>
+    )}
+    {lang === 'pt' && (
+      <p class="text-sm leading-relaxed">Para planejar uma viagem, use a
+        <a class="underline underline-offset-4" href="/pt/tools/days-between-dates/">calculadora de dias entre duas datas</a>.
+        Para preencher uma inscrição, confira sua
+        <a class="underline underline-offset-4" href="/pt/idade-em-uma-data/">idade na data de corte</a>.</p>
+    )}
 
     {entry && (
       <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-6 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
@@ -110,7 +102,7 @@ const faqJsonLd = {
       </article>
     )}
 
-    <ToolsHub lang={lang} />
+    <ToolsHub currentTool="calculator" lang={lang} />
   </div>
 </BaseLayout>
 

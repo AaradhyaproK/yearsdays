@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { isGuide, isUtility, isErrorPage } from './src/lib/routePolicy.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -34,6 +35,9 @@ const CUSTOM_CLUSTERS = [
 function getHreflangLinksForUrl(url) {
   const pathname = new URL(url).pathname;
 
+  // The four guides and their index are available in English only.
+  if (isGuide(pathname)) return undefined;
+
   // 1. Check custom localized slug clusters first
   const customCluster = CUSTOM_CLUSTERS.find((cluster) =>
     Object.values(cluster).includes(pathname)
@@ -63,8 +67,6 @@ function getHreflangLinksForUrl(url) {
   links.push({ lang: 'x-default', url: `${siteUrl}${baseSlug}` });
   return links;
 }
-
-const buildDate = new Date().toISOString();
 
 // Ensure dist/sitemap.xml is always written alongside sitemap-index.xml / sitemap-0.xml
 function directSitemapPlugin() {
@@ -96,7 +98,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;
-        if (pathname.includes('/404')) return false;
+        if (isErrorPage(pathname) || isUtility(pathname)) return false;
         if (
           pathname === '/tools/days-alive/' ||
           pathname === '/es/tools/days-alive/' ||
@@ -114,7 +116,6 @@ export default defineConfig({
       },
       serialize: (item) => ({
         ...item,
-        lastmod: buildDate,
         links: getHreflangLinksForUrl(item.url),
       }),
     }),
