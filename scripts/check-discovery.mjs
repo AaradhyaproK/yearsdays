@@ -7,13 +7,13 @@ import { isGuide, isUtility, isErrorPage } from '../src/lib/routePolicy.mjs';
 // Check the public URLs independently of what the current build emitted.
 function checkCalculatorRoutes(origin, languages, pages, sitemap, check) {
   const routes = [
-    ['en', '/', '/age-difference/', '/days-alive/'],
-    ['es', '/es/', '/es/diferencia-de-edad/', '/es/dias-de-vida/'],
-    ['pt-BR', '/pt/', '/pt/diferenca-de-idade/', '/pt/dias-de-vida/'],
+    ['en', '/', '/age-difference/', '/days-alive/', '/age-on-a-date/'],
+    ['es', '/es/', '/es/diferencia-de-edad/', '/es/dias-de-vida/', '/es/edad-en-una-fecha/'],
+    ['pt-BR', '/pt/', '/pt/diferenca-de-idade/', '/pt/dias-de-vida/', '/pt/idade-em-uma-data/'],
   ];
-  for (const [lang, home, compare, alive] of routes) {
+  for (const [lang, home, ...calculators] of routes) {
     if (!languages.includes(lang)) continue;
-    for (const route of [compare, alive]) {
+    for (const route of calculators) {
       const target = origin + route;
       check(pages.has(target) && sitemap.has(target), 'Missing calculator or sitemap entry ' + route);
       const links = pages.get(origin + home)?.links || [];

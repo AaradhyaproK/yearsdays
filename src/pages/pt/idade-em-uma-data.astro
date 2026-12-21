@@ -10,17 +10,17 @@ const alternateUrls = {
   pt: '/pt/idade-em-uma-data/',
 };
 
-const title = 'Calcular Idade em uma Data: Concursos e Documentos';
-const description = 'Descubra sua idade exata em qualquer data passada ou futura. Ideal para verificar requisitos de concursos públicos na data da posse, INSS e matrículas.';
+const title = 'Calculadora de idade em uma data específica';
+const description = 'Informe seu nascimento e uma data de referência para ver sua idade em anos, meses e dias. Confira como um dia muda a idade na data de corte.';
 
 const faqItems = [
   {
     q: 'Como a ferramenta calcula a idade em uma data futura ou passada?',
-    a: 'O sistema utiliza o algoritmo de empréstimo do calendário gregoriano entre a sua data de nascimento e a data-alvo selecionada, retornando anos, meses e dias exatos.',
+    a: 'A calculadora conta os anos completos desde o nascimento até a data escolhida e mostra os meses e dias que faltam para completar o intervalo.',
   },
   {
-    q: 'Como a idade é comprovada em concursos públicos no Brasil?',
-    a: 'De acordo com a Súmula 266 do Superior Tribunal de Justiça (STJ), os requisitos de habilitação legal e idade mínima devem ser comprovados no ato da posse do cargo público, e não no momento da inscrição.',
+    q: 'Que data devo usar para um concurso ou uma matrícula?',
+    a: 'Confira a data de referência indicada no edital ou no formulário. Se houver mais de uma etapa, faça um cálculo para cada data solicitada.',
   },
   {
     q: 'Posso calcular a idade que eu tinha em um evento histórico no passado?',
@@ -70,14 +70,7 @@ const faqJsonLd = {
         Calcular Idade em uma Data Específica
       </h1>
       <p class="text-sm sm:text-base text-[#8a8f98] leading-relaxed">
-        Descubra sua idade cronológica exata em qualquer data do passado ou do futuro. 100% privado e seguro.
-      </p>
-    </div>
-
-    {/* Featured Snippet Direct Answer Definition Block */}
-    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-5 sm:p-6 text-xs sm:text-sm text-[#d0d6e0] leading-relaxed shadow-sm">
-      <p>
-        A <strong class="text-[#f7f8f8]">calculadora de idade em uma data específica</strong> determina a sua idade cronológica em um dia determinado do passado ou do futuro. O cálculo compara a sua data de nascimento com a data-alvo, informando os anos, meses e dias exatos exigidos em editais de concursos públicos e procedimentos administrativos.
+        Informe sua data de nascimento e escolha o dia em que deseja saber sua idade. Você verá o resultado em anos, meses e dias.
       </p>
     </div>
 
@@ -85,50 +78,31 @@ const faqJsonLd = {
 
     <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-8 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
       <div class="space-y-3">
-        <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">
-          Como Calcular a Idade em uma Data-Alvo
-        </h2>
-        <p class="text-[#8a8f98]">
-          Para saber sua idade exata em um dia específico sem distorções de anos bissextos ou meses de 30 e 31 dias, utiliza-se a decomposição cronológica de empréstimo:
-        </p>
-        <ol class="list-decimal pl-5 space-y-1.5 text-xs text-[#8a8f98]">
-          <li><strong>Subtração dos dias:</strong> Se o dia da data de referência for menor que o dia de nascimento, empresta-se a quantidade exata de dias do mês civil imediatamente anterior.</li>
-          <li><strong>Subtração dos meses:</strong> Ajusta-se o mês após o empréstimo. Se for negativo, emprestam-se 12 meses do ano de referência.</li>
-          <li><strong>Subtração dos anos:</strong> Subtraem-se os anos ajustados para encontrar a idade completa em anos cumpridos.</li>
-        </ol>
+        <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">Qual é a idade na data de corte?</h2>
+        <p>Quem nasceu em <strong>15 de agosto de 1998</strong> completa 26 anos em 15 de agosto de 2024.
+          Para conferir o resultado na calculadora, mantenha a data de nascimento e altere apenas a data de referência.</p>
+        <table class="w-full text-left text-sm">
+          <caption class="text-left pb-2">Idade antes, no dia e depois do aniversário</caption>
+          <thead>
+            <tr class="border-b border-[#34343a]">
+              <th scope="col" class="py-2 pr-4">Data de referência</th>
+              <th scope="col" class="py-2">Idade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" class="py-2 pr-4 font-normal">14/08/2024</th><td>25 anos, 11 meses e 30 dias</td></tr>
+            <tr><th scope="row" class="py-2 pr-4 font-normal">15/08/2024</th><td>26 anos completos</td></tr>
+            <tr><th scope="row" class="py-2 pr-4 font-normal">16/08/2024</th><td>26 anos e 1 dia</td></tr>
+          </tbody>
+        </table>
+        <p>Se o formulário pedir apenas anos completos em 14 de agosto, o resultado é 25.
+          No dia seguinte, passa a ser 26.</p>
       </div>
 
       <div class="space-y-3 pt-6 border-t border-[#18191a]">
-        <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">
-          Exemplo Prático: Concurso Público na Data da Posse
-        </h2>
-        <div class="p-4 bg-[#141516] border border-[#23252a] rounded-[8px] space-y-2 text-xs">
-          <p class="font-medium text-[#f7f8f8]">Exemplo real:</p>
-          <ul class="space-y-1 text-[#8a8f98]">
-            <li>• <strong>Data de Nascimento:</strong> 15 de agosto de 1998</li>
-            <li>• <strong>Data Prevista para a Posse:</strong> 1 de agosto de 2024</li>
-          </ul>
-          <p class="text-[#8a8f98] pt-1">
-            <strong>Cálculo:</strong> Como 1 de agosto antecede 15 de agosto, a pessoa ainda não completou 26 anos na data da posse. Emprestando os 31 dias de julho (mês anterior), o dia é <code>1 + 31 - 15 = 17 dias</code>. O mês ajustado é <code>7 - 8 = -1</code>; emprestando 12 meses de 2024, restam <code>11 meses</code>. O ano ajustado é <code>2023 - 1998 = 25 anos</code>.
-          </p>
-          <p class="text-[#f7f8f8] font-mono pt-1">
-            Idade na data da posse (01/08/2024): <strong>25 anos, 11 meses e 17 dias</strong>.
-          </p>
-        </div>
-      </div>
-
-      <div class="space-y-3 pt-6 border-t border-[#18191a]">
-        <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">
-          Aplicações Legais e Administrativas no Brasil
-        </h2>
-        <p class="text-[#8a8f98]">
-          No ordenamento jurídico e na administração pública brasileira, o cálculo exato de idade em data determinada é fundamental para:
-        </p>
-        <ul class="list-disc pl-5 space-y-1 text-xs text-[#8a8f98]">
-          <li><strong>Concursos Públicos:</strong> A jurisprudência consolidada pelo Superior Tribunal de Justiça (STJ) na Súmula 266 estabelece que o requisito de idade e habilitação legal deve ser comprovado na <em>posse</em>, e não na inscrição do certame.</li>
-          <li><strong>Previdência Social (INSS):</strong> O cálculo de regras de transição da Reforma da Previdência exige a comprovação exata de anos, meses e dias de vida para atingir requisitos etários no portal oficial (<a href="https://www.gov.br/inss" target="_blank" rel="noopener noreferrer" class="text-[#5e6ad2] hover:underline">gov.br/inss</a>).</li>
-          <li><strong>Corte Etário Escolar:</strong> Verificação de idade limite para matrícula no ensino infantil e fundamental em conformidade com as diretrizes do Ministério da Educação.</li>
-        </ul>
+        <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">Como escolher a data de referência</h2>
+        <p>Para um concurso ou uma matrícula, procure a data de corte no edital. Se quiser conferir a idade de duas pessoas em um mesmo dia, repita o cálculo mantendo essa data.</p>
+        <p>Para descobrir quantos anos, meses e dias separam dois nascimentos, use a <a href="/pt/diferenca-de-idade/" class="underline underline-offset-4">calculadora de diferença de idade</a>.</p>
         <p class="text-[#8a8f98] pt-2">
           Você também pode consultar sua idade atual na <a href="/pt/" class="text-[#5e6ad2] hover:underline">Calculadora de Idade</a> ou calcular o intervalo entre duas datas em <a href="/pt/tools/days-between-dates/" class="text-[#5e6ad2] hover:underline">Calcular Dias Entre Duas Datas</a>.
         </p>
@@ -153,6 +127,6 @@ const faqJsonLd = {
       </div>
     </article>
 
-    <ToolsHub lang="pt" />
+    <ToolsHub lang="pt" currentTool="age-on-a-date" />
   </div>
 </BaseLayout>
