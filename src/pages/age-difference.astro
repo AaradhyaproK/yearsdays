@@ -11,16 +11,16 @@ const alternateUrls = {
 };
 
 const title = 'Age Difference Calculator: Exact Age Gap Between Two People';
-const description = 'Calculate the exact age gap between two birthdates in years, months, days, and total days. Ideal for couples, siblings, and generational comparisons.';
+const description = 'Compare two dates of birth to find who is older and by how much. See the gap in years, months and days, plus the total number of days apart.';
 
 const faqItems = [
   {
     q: 'How is the exact age difference between two people calculated?',
-    a: 'The calculator compares the earlier birthdate (older person) against the later birthdate (younger person) using discrete Gregorian calendar borrow arithmetic. It outputs completed years, months, days, and exact total calendar days separating them.',
+    a: 'The calculator puts the earlier birth date first, counts the full years, months and remaining days, then gives the same interval in days.',
   },
   {
-    q: 'Why does total days difference matter when comparing ages?',
-    a: 'Two people born in the same calendar year can still differ by up to 364 days, while two people born in December and January may appear a year apart by birth year yet be only days apart in chronological age.',
+    q: 'What if the birth years are different but the birthdays are close?',
+    a: 'From 28 December 1995 to 4 January 1996 the gap is only 7 days. Subtracting the years alone would give you 1 year.',
   },
   {
     q: 'Does the age gap calculator handle leap years accurately?',
@@ -66,13 +66,7 @@ const faqJsonLd = {
         Age Difference Calculator: Compare Two Ages
       </h1>
       <p class="text-sm sm:text-base text-[#8a8f98] leading-relaxed">
-        Find the exact chronological age gap between two people in years, months, days, and total elapsed days. 100% private and client-side.
-      </p>
-    </div>
-
-    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-5 sm:p-6 text-xs sm:text-sm text-[#d0d6e0] leading-relaxed shadow-sm">
-      <p>
-        An <strong class="text-[#f7f8f8]">age difference calculator</strong> measures the exact chronological gap between two dates of birth. By applying calendar-aware subtraction between the older and younger birthdates, it determines who is older and expresses the exact age difference in completed years, months, remaining days, and total calendar days.
+        Enter two dates of birth in either order to see who is older and the gap in years, months and days.
       </p>
     </div>
 
@@ -81,13 +75,13 @@ const faqJsonLd = {
     <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-8 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">
-          How to Calculate the Age Gap Between Two Birthdates
+          How far apart are these birthdays?
         </h2>
-        <p class="text-[#8a8f98]">
-          Subtracting birth years alone often creates misleading age gap estimates. For example, someone born on December 28, 1995 and someone born on January 4, 1996 differ by one calendar year number, yet their actual age difference is only <strong>7 days</strong>.
+        <p class="text-[#d0d6e0]">
+          The calculator starts with 1 January 2000 for Person 1 and 15 May 1995 for Person 2. Person 2 is <strong>4 years, 7 months and 17 days</strong> older. That is <strong>1,692 days</strong> in total.
         </p>
         <p class="text-[#8a8f98]">
-          To eliminate calendar ambiguity, our engine orders the two birthdates chronologically and applies discrete month-length borrowing from the earlier date to the later date, alongside a UTC midnight day-count difference.
+          From 15 May 1995, count four years to 15 May 1999, then seven months to 15 December. The last 17 days take you to 1 January 2000. The total includes 29 February 1996.
         </p>
       </div>
 

@@ -11,16 +11,16 @@ const alternateUrls = {
 };
 
 const title = 'Calculadora de Diferença de Idade Entre Duas Pessoas';
-const description = 'Calcule a diferença de idade exata entre duas pessoas em anos, meses, dias e total de dias. Ferramenta gratuita e 100% privada no navegador.';
+const description = 'Compare duas datas de nascimento para descobrir quem é mais velho e qual é a diferença em anos, meses e dias. Veja também o total de dias.';
 
 const faqItems = [
   {
     q: 'Como calcular a diferença de idade exata entre duas pessoas?',
-    a: 'Nossa calculadora compara a data de nascimento mais antiga com a mais recente usando aritmética de empréstimo do calendário gregoriano, exibindo anos, meses, dias e o total exato de dias corridos entre elas.',
+    a: 'A calculadora ordena as datas de nascimento, conta os anos e meses completos e soma os dias restantes. Também mostra o intervalo total em dias.',
   },
   {
-    q: 'Por que subtrair apenas o ano de nascimento gera erro?',
-    a: 'Duas pessoas nascidas em dezembro de 1995 e janeiro de 1996 possuem diferença de 1 na subtração dos anos, mas têm apenas alguns dias de diferença real de idade.',
+    q: 'Por que subtrair apenas os anos de nascimento pode dar errado?',
+    a: 'De 28 de dezembro de 1995 a 4 de janeiro de 1996 há apenas 7 dias de diferença, embora a subtração dos anos dê 1.',
   },
   {
     q: 'A ordem em que informo as datas interfere no resultado?',
@@ -66,13 +66,7 @@ const faqJsonLd = {
         Calculadora de Diferença de Idade Entre Duas Pessoas
       </h1>
       <p class="text-sm sm:text-base text-[#8a8f98] leading-relaxed">
-        Descubra a diferença cronológica exata entre duas datas de nascimento em anos, meses e total de dias. 100% privada.
-      </p>
-    </div>
-
-    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-5 sm:p-6 text-xs sm:text-sm text-[#d0d6e0] leading-relaxed shadow-sm">
-      <p>
-        A <strong class="text-[#f7f8f8]">calculadora de diferença de idade</strong> compara duas datas de nascimento para apontar quem é mais velho e calcular a distância exata em anos completos, meses, dias restantes e total de dias corridos.
+        Informe as duas datas de nascimento em qualquer ordem para descobrir quem é mais velho e qual é a diferença em anos, meses e dias.
       </p>
     </div>
 
@@ -81,10 +75,13 @@ const faqJsonLd = {
     <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-8 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">
-          Como Funciona o Cálculo de Diferença de Idade
+          Qual é a diferença de idade neste exemplo?
         </h2>
+        <p class="text-[#d0d6e0]">
+          Nas datas iniciais da calculadora, a segunda pessoa nasceu em 15 de maio de 1995 e a primeira, em 1º de janeiro de 2000. A segunda é <strong>4 anos, 7 meses e 17 dias</strong> mais velha. A diferença total é de <strong>1.692 dias</strong>.
+        </p>
         <p class="text-[#8a8f98]">
-          Ao contrário de estimativas baseadas apenas no ano civil, nosso algoritmo considera a duração exata de cada mês (28, 29, 30 ou 31 dias) e a passagem de anos bissextos, entregando a distância cronológica real entre duas pessoas.
+          Some quatro anos a 15 de maio de 1995 para chegar a 15 de maio de 1999. Mais sete meses levam a 15 de dezembro. Faltam 17 dias para 1º de janeiro de 2000. A conta inclui 29 de fevereiro de 1996.
         </p>
       </div>
 

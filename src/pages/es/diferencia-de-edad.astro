@@ -11,16 +11,16 @@ const alternateUrls = {
 };
 
 const title = 'Calculadora de Diferencia de Edad Entre Dos Personas';
-const description = 'Calcula la diferencia de edad exacta entre dos personas en años, meses, días y días totales. Herramienta gratuita y 100% privada.';
+const description = 'Compara dos fechas de nacimiento para saber quién es mayor, cuántos años, meses y días se llevan y cuál es la diferencia total en días.';
 
 const faqItems = [
   {
     q: '¿Cómo se calcula la diferencia de edad exacta entre dos personas?',
-    a: 'El motor ordena ambas fechas de nacimiento y aplica el algoritmo de préstamo del calendario gregoriano desde la persona mayor hasta la menor, mostrando años, meses, días y el total exacto de días de diferencia.',
+    a: 'La calculadora ordena las fechas de nacimiento, cuenta los años y meses completos y añade los días restantes. También muestra la diferencia en días.',
   },
   {
     q: '¿Por qué no basta con restar los años de nacimiento?',
-    a: 'Dos personas nacidas en diciembre de 1995 y enero de 1996 tienen años distintos, pero su diferencia real es de solo unos días. Comparar fechas completas evita errores de hasta casi un año.',
+    a: 'Del 28 de diciembre de 1995 al 4 de enero de 1996 solo pasan 7 días, aunque al restar los años el resultado sea 1.',
   },
   {
     q: '¿Importa el orden en que ingreso las fechas de nacimiento?',
@@ -66,13 +66,7 @@ const faqJsonLd = {
         Calculadora de Diferencia de Edad Entre Dos Personas
       </h1>
       <p class="text-sm sm:text-base text-[#8a8f98] leading-relaxed">
-        Descubre la brecha cronológica exacta entre dos fechas de nacimiento en años, meses y días totales. 100% privado.
-      </p>
-    </div>
-
-    <div class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-5 sm:p-6 text-xs sm:text-sm text-[#d0d6e0] leading-relaxed shadow-sm">
-      <p>
-        La <strong class="text-[#f7f8f8]">calculadora de diferencia de edad</strong> compara dos fechas de nacimiento para determinar quién es mayor y calcular exactamente cuántos años, meses y días los separan, incluyendo el conteo total en días calendario.
+        Introduce las dos fechas de nacimiento en cualquier orden para saber quién es mayor y cuántos años, meses y días se llevan.
       </p>
     </div>
 
@@ -81,10 +75,13 @@ const faqJsonLd = {
     <article class="bg-[#0f1011] border border-[#23252a] rounded-[12px] p-6 sm:p-10 space-y-8 text-sm text-[#d0d6e0] leading-relaxed shadow-sm mt-10 sm:mt-14">
       <div class="space-y-3">
         <h2 class="text-xl font-semibold text-[#f7f8f8] tracking-tight">
-          Cómo Calcular la Brecha de Edad con Precisión
+          ¿Cuántos años se llevan estas dos personas?
         </h2>
+        <p class="text-[#d0d6e0]">
+          En el ejemplo inicial, la segunda persona nació el 15 de mayo de 1995 y la primera, el 1 de enero de 2000. La segunda es <strong>4 años, 7 meses y 17 días</strong> mayor. En total se llevan <strong>1692 días</strong>.
+        </p>
         <p class="text-[#8a8f98]">
-          Restar únicamente el año de nacimiento genera errores frecuentes. Al considerar el mes y el día exactos junto con la duración real de cada mes (28, 29, 30 o 31 días), obtienes la distancia cronológica verdadera entre dos personas.
+          Al sumar cuatro años al 15 de mayo de 1995 llegas al 15 de mayo de 1999. Siete meses después es el 15 de diciembre. Faltan 17 días para el 1 de enero de 2000. El total incluye el 29 de febrero de 1996.
         </p>
       </div>
 

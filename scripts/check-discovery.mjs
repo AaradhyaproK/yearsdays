@@ -3,6 +3,34 @@ import path from 'node:path';
 import { parse } from 'node-html-parser';
 import { isGuide, isUtility, isErrorPage } from '../src/lib/routePolicy.mjs';
 
+// Astro can silently drop a route from both dist and the sitemap.
+// Check the public URLs independently of what the current build emitted.
+function checkCalculatorRoutes(origin, languages, pages, sitemap, check) {
+  const routes = [
+    ['en', '/', '/age-difference/', '/days-alive/'],
+    ['es', '/es/', '/es/diferencia-de-edad/', '/es/dias-de-vida/'],
+    ['pt-BR', '/pt/', '/pt/diferenca-de-idade/', '/pt/dias-de-vida/'],
+  ];
+  for (const [lang, home, compare, alive] of routes) {
+    if (!languages.includes(lang)) continue;
+    for (const route of [compare, alive]) {
+      const target = origin + route;
+      check(pages.has(target) && sitemap.has(target), 'Missing calculator or sitemap entry ' + route);
+      const links = pages.get(origin + home)?.links || [];
+      check(links.some(link => link.href === target), 'No direct link from ' + home + ' to ' + route);
+    }
+  }
+}
+
+function checkRetiredUrls(html, route, links, check) {
+  check(!/(?:\{|%7b)search_term_string(?:\}|%7d)/i.test(html),
+    'Obsolete search URL template on ' + route);
+  for (const { pathname } of links) {
+    check(!/^\/(?:(?:es|pt)\/)?tools\/days-alive\/?$/.test(pathname),
+      'Link to legacy alias ' + pathname + ' on ' + route);
+  }
+}
+
 export function checkDiscovery(dir, files, xml) {
   const origin = new URL(process.env.SITE_URL || 'https://yearsdays.com').origin;
   const languages = (process.env.LAUNCH_LANGS || 'en,es,pt').split(',')
@@ -30,7 +58,8 @@ export function checkDiscovery(dir, files, xml) {
   for (const file of files) {
     const route = '/' + path.relative(dir, file).split(path.sep).join('/').replace(/index\.html$/, '');
     const url = origin + route;
-    const root = parse(fs.readFileSync(file, 'utf8'));
+    const html = fs.readFileSync(file, 'utf8');
+    const root = parse(html);
     const head = root.querySelector('head');
     const lang = root.querySelector('html')?.getAttribute('lang');
     const canonicals = head.querySelectorAll('link[rel=canonical]');
@@ -69,8 +98,10 @@ export function checkDiscovery(dir, files, xml) {
       check(value && fs.existsSync(path.join(dir, value, 'index.html')), 'Missing language option ' + value + ' on ' + route);
     }
     const links = anchors.map(href => new URL(href, url)).filter(link => link.origin === origin);
+    checkRetiredUrls(html, route, links, check);
     pages.set(url, { lang, htmlLinks, links, noindex });
   }
+  checkCalculatorRoutes(origin, languages, pages, sitemap, check);
   for (const [url, group] of sitemap) {
     check(pages.has(url), 'Missing sitemap page ' + url);
     for (const [code, target] of group) {
