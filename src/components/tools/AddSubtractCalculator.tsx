@@ -34,12 +34,12 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
         unit,
         operation
       );
-      if (!(res.year >= 1900 && res.year <= 2100)) throw new RangeError('Unsupported date');
+      if (!Number.isSafeInteger(res.year) || res.year < 1 || !Number.isFinite(res.day)) throw new RangeError('Unsupported date');
       setResult(res);
     } catch {
-      setError(lang === 'es' ? 'Usa un número entero positivo y fechas de 1900 a 2100.'
-        : lang === 'pt' ? 'Use um número inteiro positivo e datas de 1900 a 2100.'
-        : 'Use a positive whole number and dates between 1900 and 2100.');
+      setError(lang === 'es' ? 'Comprueba la fecha inicial y usa una cantidad entera positiva válida.'
+        : lang === 'pt' ? 'Confira a data inicial e use uma quantidade inteira positiva válida.'
+        : 'Check your starting date and use a valid positive whole number.');
       setResult(null);
     }
   };
@@ -78,6 +78,10 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
     yearsUnit: isEs ? 'Años' : isPt ? 'Anos' : 'Years',
     targetTitle: isEs ? 'Fecha Resultante del Calendario' : isPt ? 'Data Resultante no Calendário' : 'Calculated Target Date',
   };
+
+  const unitText = new Intl.NumberFormat(isEs ? 'es' : isPt ? 'pt-BR' : 'en', {
+    style: 'unit', unit: unit.slice(0, -1), unitDisplay: 'long',
+  }).format(Number(amount));
 
   return (
     <div class="space-y-6">
@@ -213,7 +217,7 @@ export default function AddSubtractCalculator({ lang }: { lang: SupportedLocale 
               {result.year}-{String(result.month).padStart(2, '0')}-{String(result.day).padStart(2, '0')}
             </div>
             <div class="pt-3 text-xs text-[#8a8f98] border-t border-[#18191a]">
-              {operation === 'add' ? (isEs ? 'Sumados' : isPt ? 'Somados' : 'Added') : (isEs ? 'Restados' : isPt ? 'Subtraídos' : 'Subtracted')} {amount} {unit} {isEs ? 'a partir de' : isPt ? 'a partir de' : 'from'} {year}-{String(month).padStart(2, '0')}-{String(day).padStart(2, '0')}.
+              {year}-{String(month).padStart(2, '0')}-{String(day).padStart(2, '0')} {operation === 'add' ? '+' : '−'} {unitText}
             </div>
           </div>
 

@@ -154,17 +154,11 @@ export function addSubtractDate(
   }
 
   if (unit === 'months') {
-    let newYear = start.year;
-    let newMonth = start.month + delta;
-
-    while (newMonth > 12) {
-      newMonth -= 12;
-      newYear += 1;
-    }
-    while (newMonth < 1) {
-      newMonth += 12;
-      newYear -= 1;
-    }
+    // Offsets can cross many years in either direction.
+    const offset = start.month - 1 + delta;
+    const yearDelta = Math.floor(offset / 12);
+    const newYear = start.year + yearDelta;
+    const newMonth = offset - 12 * yearDelta + 1;
 
     const maxDays = daysInMonth(newYear, newMonth);
     const newDay = Math.min(start.day, maxDays);

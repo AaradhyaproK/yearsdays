@@ -292,3 +292,9 @@ describe('Milestone dates', () => {
     expect(res.halfDay).toBe(29);
   });
 });
+
+it('handles multi-year offsets and negative month remainders', () => {
+  const start = { year: 2024, month: 1, day: 31 };
+  expect(addSubtractDate(start, 13, 'months', 'subtract')).toEqual({ year: 2022, month: 12, day: 31 });
+  expect(addSubtractDate(start, 1201, 'months', 'add')).toEqual({ year: 2124, month: 2, day: 29 });
+});
