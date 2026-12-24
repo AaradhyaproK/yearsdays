@@ -4,15 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && cp dist/sitemap-0.xml dist/sitemap.xml",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:sitemap",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "verify:seo": "node scripts/validate-seo-and-links.mjs",
     "verify:adsense": "node scripts/verify-adsense-readiness.mjs",
     "audit": "node scripts/validate-seo-and-links.mjs && node scripts/verify-adsense-readiness.mjs",
-    "deploy": "npm run build && npx wrangler deploy"
+    "deploy": "npm run build && npx wrangler deploy",
+    "test:sitemap": "node --test tests/sitemap.node.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.1.0",
